@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "honest-inference"
+version = "0.1.0"
+description = "Domain-agnostic honest-inference primitives: moving-block bootstrap, multiple-testing / FWER control (max-statistic look-elsewhere, Romano-Wolf, White Reality Check, Benjamini-Hochberg), uniform-placement negative controls, pre-commitment guards. numpy-only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Robin Denis" }]
+keywords = [
+    "bootstrap",
+    "multiple-testing",
+    "fwer",
+    "romano-wolf",
+    "reality-check",
+    "look-elsewhere",
+    "benjamini-hochberg",
+    "honest-inference",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
